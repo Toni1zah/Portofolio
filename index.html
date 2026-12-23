@@ -1,874 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tony's Portfolio</title>
-
-    <link rel="icon" type="image/x-icon" href="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png">
-    <link rel="stylesheet" href="https://unpkg.com/xp.css@0.2.3/dist/98.css">
-
-   
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Tony's Portfolio</title>
-
-    <link rel="icon" type="image/x-icon" href="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png">
-
-    <link rel="stylesheet" href="https://unpkg.com/xp.css@0.2.3/dist/98.css">
-
+    <link rel="icon" type="image/x-icon" href="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png?ex=6897bf8a&is=68966e0a&hm=1059ee80c208483f2230b341c81a8fe9d3437580880b2107bcf5f5fa3ea3efe3&">
+    <link rel="stylesheet" href="https://unpkg.com/xp.css@0.2.3/dist/98.css" />
     <style>
-        * {
+        body {
+            background-color: BlanchedAlmond;
+            padding: 0;
+            margin: 0;
+            background-image: url("https://i.pinimg.com/1200x/c7/87/3f/c7873f08775f9bec67b9e218f41eca2e.jpg");
+            background-size:contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .main-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 150%;
+            overflow: auto;
+            background: none;
+            padding: 20px;
+        }
+        article {
+            width: 100%;
+            height: 60px;
+            background-color: lightgray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             box-sizing: border-box;
         }
-
-        html {
-            min-height: 100%;
-        }
-
-        body {
+        article h5, article h6 {
             margin: 0;
-            padding: 0;
-            min-height: 100vh;
-
-            background-color: BlanchedAlmond;
-            background-image: url("https://i.pinimg.com/1200x/c7/87/3f/c7873f08775f9bec67b9e218f41eca2e.jpg");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-
-            font-family: Arial, sans-serif;
-        }
-
-        /* Main layout */
-
-        .main-container {
-            position: relative;
-            width: 100%;
-            min-height: 1100px;
-            padding: 15px;
-            overflow: visible;
-        }
-
-        /* General window styling */
-
-        .window {
-            position: absolute;
-
-            height: auto !important;
-            min-height: 0 !important;
-
-            max-width: calc(100vw - 30px);
-
-            display: flex;
-            flex-direction: column;
-
-            overflow: hidden;
-        }
-
-        .title-bar {
-            flex-shrink: 0;
-            min-height: 24px;
-        }
-
-        .title-bar-text {
-            font-size: 12px;
-        }
-
-        .window-body {
-            width: 100%;
-            min-width: 0;
-            height: auto !important;
-
-            padding: 8px !important;
-            margin: 0 !important;
-
-            font-size: 12px;
-            line-height: 1.4;
-
-            overflow-wrap: anywhere;
-            word-break: normal;
-        }
-
-        /* Typography */
-
-        .window-body h3 {
-            font-size: 16px;
-            line-height: 1.3;
-            margin: 4px 0 8px;
-        }
-
-        .window-body h4 {
-            font-size: 13px;
-            line-height: 1.4;
-            margin: 7px 0;
-        }
-
-        .window-body h5,
-        .window-body h6 {
-            font-size: 12px;
-            line-height: 1.4;
-            margin: 5px 0;
-        }
-
-        .window-body p {
-            font-size: 12px;
-            line-height: 1.45;
-            margin: 7px 0;
-        }
-
-        .window-body a {
-            overflow-wrap: anywhere;
-        }
-
-        .window-body mark {
-            padding: 1px 3px;
-        }
-
-        /* Article styling */
-
-        .window-body article {
-            width: 100%;
-            min-width: 0;
-            height: auto !important;
-            min-height: 0 !important;
-
-            padding: 5px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background-color: lightgray;
-            overflow-wrap: anywhere;
-        }
-
-        .window-body article p {
-            margin: 3px;
-            font-size: 12px;
-        }
-
-        /* Buttons */
-
-        .window-body button {
-            max-width: 100%;
-            font-size: 12px;
-        }
-
-        /* Individual windows */
-
-        .intro {
-            width: 320px;
-            top: 15px;
-            left: 20px;
-        }
-
-        .work {
-            width: 250px;
-            top: 190px;
-            right: 20px;
-            text-align: center;
-        }
-
-        .tos {
-            width: 380px;
-            top: 150px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .tos .window-body {
-            max-height: 650px;
-            overflow-y: auto;
-        }
-
-        .payment {
-            width: 260px;
-            top: 500px;
-            left: 60%;
-            text-align: center;
-        }
-
-        .ready {
-            width: 210px;
-            top: 580px;
-            left: 20px;
-            text-align: center;
-        }
-
-        .skills {
-            width: 250px;
-            top: 750px;
-            right: 20px;
-        }
-
-        .github {
-            width: 280px;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            text-align: center;
-        }
-
-        /* Character image */
-
-        .character {
-            position: absolute;
-            top: 75px;
-            right: 12%;
-
-            width: 90px;
-            height: auto;
-
-            object-fit: contain;
-        }
-
-        /* Payment tabs */
-
-        .payment-tabs {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin: 8px 0;
-        }
-
-        .payment-tabs button {
-            white-space: normal;
-        }
-
-        .payment-panel {
-            width: 100%;
-            min-height: 65px;
-        }
-
-        /* Mobile layout */
-
-        @media (max-width: 800px) {
-
-            .main-container {
-                position: relative;
-
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-
-                gap: 15px;
-
-                width: 100%;
-                min-height: 100vh;
-
-                padding: 15px;
-            }
-
-            .window {
-                position: relative !important;
-
-                top: auto !important;
-                left: auto !important;
-                right: auto !important;
-
-                transform: none !important;
-
-                width: 100% !important;
-                max-width: 450px;
-
-                flex-shrink: 0;
-            }
-
-            .tos .window-body {
-                max-height: 65vh;
-            }
-
-            .character {
-                position: relative;
-
-                top: auto;
-                right: auto;
-
-                width: 90px;
-                margin: 10px auto;
-            }
-        }
-
-        @media (max-width: 400px) {
-
-            .main-container {
-                padding: 8px;
-                gap: 12px;
-            }
-
-            .window {
-                max-width: 100%;
-            }
-
-            .window-body {
-                padding: 6px !important;
-            }
-
-            .window-body h3 {
-                font-size: 15px;
-            }
         }
     </style>
 </head>
-
 <body>
 
+    <img src="https://i.pinimg.com/1200x/c7/87/3f/c7873f08775f9bec67b9e218f41eca2e.jpg" style="width: 100vw; height: 150vh;">
+
     <div class="main-container">
-
-        <!-- INTRO -->
-
-        <div class="window intro">
-
+        <div class="window" style="width: 300px; height: 225px; position: absolute; top: 1vh; left: 20px;">
             <div class="title-bar">
                 <div class="title-bar-text">Tony's Portfolio</div>
-
                 <div class="title-bar-controls">
                     <button aria-label="Minimize"></button>
                     <button aria-label="Maximize"></button>
                     <button aria-label="Close"></button>
                 </div>
             </div>
-
             <div class="window-body">
-
                 <h3>Hello! This is my portfolio.</h3>
-
-                <h4>
-                    My name's Tony. I'm a Luau, HTML, JS, CSS fullstack programmer.
-
-                    I've been working with Luau for 8 years, but 4 years professionally.
-
-                    My experience in HTML, JS, CSS is around a year and mostly surface level
-                    (capable of making basic sites etc).
-                </h4>
-
+                <h4> My name's Tony. I'm a luau, HTML, JS, CSS fullstack programmer. <br> I've been working with luau for 7 years, but 3 years professionally. My experience in HTML, JS, CSS is around 8 months and mostly surface level (capable of making basic sites etc). </h4>
             </div>
         </div>
 
-        <!-- CHARACTER -->
+        <img src="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png?ex=6897bf8a&is=68966e0a&hm=1059ee80c208483f2230b341c81a8fe9d3437580880b2107bcf5f5fa3ea3efe3&" 
+        alt="dante" width="100" 
+        style="position: absolute; top: 6vh; left: 75vw;">
 
-        <img
-            class="character"
-            src="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png"
-            alt="Dante"
-        >
-
-        <!-- WORK EXAMPLES -->
-
-        <div class="window work">
-
+        <div class="window" style="width:250px; height:125px; position: absolute; top:20vh; left:70vw; text-align: center;">
             <div class="title-bar">
                 <div class="title-bar-text">Work examples</div>
-
                 <div class="title-bar-controls">
                     <button aria-label="Minimize"></button>
                     <button aria-label="Maximize"></button>
                     <button aria-label="Close"></button>
                 </div>
             </div>
-
             <div class="window-body">
-
-                <p style="font-size: 16px;">
-                    You can see my ROBLOX work examples
-                    <a href="https://drive.google.com/drive/folders/1e_1VFY2oHLwHLIBZL0oFagUEr4_C0yR8?usp=sharing">
-                        here
-                    </a>
-                </p>
-
+                <p style="font-size: 24px;">You can see my ROBLOX work examples <a href="https://drive.google.com/drive/folders/1e_1VFY2oHLwHLIBZL0oFagUEr4_C0yR8?usp=sharing">here</a></p>
             </div>
+
         </div>
 
-        <!-- TERMS OF SERVICE -->
-
-        <div class="window tos">
-
+        <div class="window" style="width:400px; height:850px; position: absolute; top:12vh; left:25vw;">
             <div class="title-bar">
                 <div class="title-bar-text">ToS / Terms of Service</div>
-
                 <div class="title-bar-controls">
                     <button aria-label="Minimize"></button>
                     <button aria-label="Maximize"></button>
                     <button aria-label="Close"></button>
                 </div>
             </div>
-
             <div class="window-body">
-
-                <h4>
-                    You can see a more detailed document of my Terms of Service
-                    <a href="https://docs.google.com/document/d/1YKnmWXWi1uiWXn6Ary_iivQaKUZdKNlp1LtfsyTKJxY/edit?usp=sharing">
-                        here
-                    </a>
-                </h4>
-
-                <h4 style="text-align: center;">
-                    Payment
-                </h4>
-
-                <p>
-                    - My only accepted form of payment is via PayPal.<br>
-
-                    - I work with an hourly rate of 10$/hr.<br>
-
-                    - The rate is subject to change for several reasons, such as
-                    difficulty, being asked to work with other people's code, etc.<br>
-
-                    - I take a down-payment on <mark>ALL</mark> commissions.<br>
-
+                <h4>You can see a more detailed document of my Terms of Service <a href="https://docs.google.com/document/d/1YKnmWXWi1uiWXn6Ary_iivQaKUZdKNlp1LtfsyTKJxY/edit?usp=sharing">here</a></h4>
+                
+                <h4 style="text-align: center;">Payment</h4>
+                
+                <p style="font-size: large;">
+                   - My only accepted form of payment is via PayPal <br>
+                   - I work with an hourly rate of 10$/hr 
+                   - the rate is subject to change for several reasons,such as <br>
+                   difficulty,being asked to work with other people's code etc. <br>
+                   - I take a down-payment on <mark>ALL</mark> commissions. 
                     - I use an in-house plugin in order to accurately calculate hours.
                 </p>
 
-                <h4 style="text-align: center;">
-                    Working Hours
-                </h4>
-
-                <p>
-                    - My work day can go up to 6 hours, but I may work less on each
-                    project (if I have multiple) in order to be able to work on all
-                    my commissions.<br>
-
-                    - My working times are from 2PM GMT+3 to 8PM GMT+3.<br>
-
-                    - My rate is increased by <mark>100%</mark> when working
-                    <mark>overtime</mark>.
+                <h4 style="text-align: center;">Working Hours</h4>
+                
+                <p style="font-size: large;">
+                   - My work day can go up to 6 hours,but I may work less on each project (if I have multiple) in order to be able to work on all my commissions. <br>
+                   - My working time are from 2PM GMT+3 to 8PM GMT+3
+                   - My rate is increased by <mark>100%</mark> when working <mark>overtime</mark> <br>
                 </p>
 
-                <h4 style="text-align: center;">
-                    IP / Intellectual Property
-                </h4>
-
-                <p>
-                    - I obfuscate my code so it's not accessible until the full sum
-                    has been paid.<br>
-
-                    - Credit is much appreciated as it allows me to grow my client-base.<br>
-
-                    - If a contract is terminated prematurely, I will deliver all the
-                    code that's already been made and be paid for said code.
+                <h4 style="text-align: center;">IP / Intellectual Property</h4>
+                
+                <p style="font-size: large;">
+                   - I obfuscate my code so its not accessible until the full sum has been paid <br>
+                   - Credit is much appreciated as it allows me to grow my client-base.
+                   - If a contract is terminated prematurely I will deliver all the code that's already been made and be paid for said code. <br>
                 </p>
-
             </div>
         </div>
 
-        <!-- PAYMENT / RATES -->
-
-        <div class="window payment">
-
-            <div class="title-bar">
-                <div class="title-bar-text">Payment / Rates</div>
-
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
-                </div>
-            </div>
-
-            <div class="window-body">
-
-                <h4>
-                    <mark>I strictly work with an hourly rate.</mark>
-                </h4>
-
-                <div class="payment-tabs">
-
-                    <button id="show-article1" type="button">
-                        Hourly
-                    </button>
-
-                    <button id="show-article2" type="button">
-                        Deal Package
-                    </button>
-
-                </div>
-
-                <article id="article1" class="payment-panel">
-
-                    <p>
-                        - My rate is
-                        <mark>10$/hr (PayPal ONLY)</mark>
-                    </p>
-
-                </article>
-
-                <article id="article2" class="payment-panel" style="display: none;">
-
-                    <p>
-                        - This package will let you have me for 12 hours a week
-                        at 90$ a week.<br>
-
-                        - Standard ToS applies.<br>
-
-                        - Must be agreed upon before work starts.
-                    </p>
-
-                </article>
-
-                <p>
-                    I do <mark>not</mark> work for free.<br>
-
-                    - I do <mark>not</mark> accept any sort of percentage.<br>
-
-                    - I can negotiate pricing to some extent.
-                </p>
-
-            </div>
-        </div>
-
-        <!-- CONTACT -->
-
-        <div class="window ready">
-
-            <div class="title-bar">
-                <div class="title-bar-text">Ready?</div>
-
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
-                </div>
-            </div>
-
-            <div class="window-body">
-
-                <article>
-                    <h6>
-                        Contact me on Discord @Toni1zah
-                    </h6>
-                </article>
-
-            </div>
-        </div>
-
-        <!-- SKILLS -->
-
-        <div class="window skills">
-
-            <div class="title-bar">
-                <div class="title-bar-text">Skills</div>
-
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
-                </div>
-            </div>
-
-            <div class="window-body">
-
-                <h3>
-                    I specialize in lots of areas, such as:
-                </h3>
-
-                <h4>
-                    - Advanced AI Systems<br>
-                    - Simulators<br>
-                    - Combat Systems<br>
-                    - Vehicles<br>
-                    - Projectile / sports games<br>
-                    - UI based work<br>
-                    - FPS frameworks<br>
-                    <br>
-                    & lots more.
-                </h4>
-
-            </div>
-        </div>
-
-        <!-- GITHUB -->
-
-        <div class="window github">
-
-            <div class="title-bar">
-                <div class="title-bar-text">Github</div>
-
-                <div class="title-bar-controls">
-                    <button aria-label="Minimize"></button>
-                    <button aria-label="Maximize"></button>
-                    <button aria-label="Close"></button>
-                </div>
-            </div>
-
-            <div class="window-body">
-
-                <p style="font-size: 15px;">
-                    You can see my GitHub
-                    <a href="https://github.com/Toni1zah?tab=repositories">
-                        here
-                    </a>
-                </p>
-
-            </div>
-        </div>
-
-    </div>
-
-    <script>
-
-        const hourlyButton = document.getElementById("show-article1");
-        const packageButton = document.getElementById("show-article2");
-
-        const hourlyArticle = document.getElementById("article1");
-        const packageArticle = document.getElementById("article2");
-
-        hourlyButton.addEventListener("click", function () {
-
-            hourlyArticle.style.display = "flex";
-            packageArticle.style.display = "none";
-
-        });
-
-        packageButton.addEventListener("click", function () {
-
-            hourlyArticle.style.display = "none";
-            packageArticle.style.display = "flex";
-
-        });
-
-    </script>
-
-</body>
-</html>
-
-</head>
-
-<body>
-
-<div class="main-container">
-
-    <div class="window intro">
-        <div class="title-bar">
-            <div class="title-bar-text">Tony's Portfolio</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <h3>Hello! This is my portfolio.</h3>
-            <h4>
-                My name's Tony. I'm a Luau, HTML, JS, CSS fullstack programmer.
-                I've been working with Luau for 8 years, but 4 years professionally.
-                My experience in HTML, JS, CSS is around a year and mostly surface
-                level (capable of making basic sites etc).
-            </h4>
+<div class="window" style="width:250px; height:375px; position: absolute; top:40vh; left:55vw;">
+    <div class="title-bar">
+        <div class="title-bar-text">Payment / Rates</div>
+        <div class="title-bar-controls">
+            <button aria-label="Minimize"></button>
+            <button aria-label="Maximize"></button>
+            <button aria-label="Close"></button>
         </div>
     </div>
-
-    <img
-        class="character"
-        src="https://cdn.discordapp.com/attachments/927995116478689320/1403492275883081738/cheese.png"
-        alt="Dante"
-    >
-
-    <div class="window work">
-        <div class="title-bar">
-            <div class="title-bar-text">Work examples</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
+    <div class="window-body" style="text-align:center;">
+        <h4><mark>I strictly work with an hourly rate.</mark></h4>
+        <div>
+            <button id="show-article1">Hourly</button>
+            <button id="show-article2">Deal Package</button>
         </div>
-
-        <div class="window-body">
-            <p style="font-size: 20px;">
-                You can see my ROBLOX work examples
-                <a href="https://drive.google.com/drive/folders/1e_1VFY2oHLwHLIBZL0oFagUEr4_C0yR8?usp=sharing">here</a>
+        <article id="article1" role="tabpanel" style="display:block;">
+            <p style="font-size: 14px; top: auto;">
+                - my rate is <mark>10$/hr (PayPal ONLY)</mark>
             </p>
-        </div>
-    </div>
+            
+        </article>
 
-    <div class="window tos">
-        <div class="title-bar">
-            <div class="title-bar-text">ToS / Terms of Service</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body">
-
-            <h4>
-                You can see a more detailed document of my Terms of Service
-                <a href="https://docs.google.com/document/d/1YKnmWXWi1uiWXn6Ary_iivQaKUZdKNlp1LtfsyTKJxY/edit?usp=sharing">here</a>
-            </h4>
-
-            <h4 style="text-align: center;">Payment</h4>
-
-            <p style="font-size: large;">
-                - My only accepted form of payment is via PayPal<br>
-                - I work with an hourly rate of 10$/hr<br>
-                - The rate is subject to change for several reasons, such as
-                difficulty, being asked to work with other people's code, etc.<br>
-                - I take a down-payment on <mark>ALL</mark> commissions.<br>
-                - I use an in-house plugin in order to accurately calculate hours.
+        <article id="article2" role="tabpanel" style="display:none; height: 125px;">
+            <p style="font-size: 14px;">
+                - This package will let you have me for 12 hours a week at 90$ a week.<br>
+                - Standard ToS applies<br>
+                - Must be agreed upon before work starts
             </p>
+        </article>
 
-            <h4 style="text-align: center;">Working Hours</h4>
-
-            <p style="font-size: large;">
-                - My work day can go up to 6 hours, but I may work less on each
-                project (if I have multiple) in order to be able to work on all
-                my commissions.<br>
-                - My working times are from 2PM GMT+3 to 8PM GMT+3.<br>
-                - My rate is increased by <mark>100%</mark> when working
-                <mark>overtime</mark>.
-            </p>
-
-            <h4 style="text-align: center;">IP / Intellectual Property</h4>
-
-            <p style="font-size: large;">
-                - I obfuscate my code so it's not accessible until the full sum
-                has been paid.<br>
-                - Credit is much appreciated as it allows me to grow my client-base.<br>
-                - If a contract is terminated prematurely, I will deliver all the
-                code that's already been made and be paid for said code.
-            </p>
-
-        </div>
+        <p>I do <mark>not</mark> work for free.<br>
+            - I do <mark>not</mark> accept any sort of percentage.<br>
+            - I can negotiate pricing to some extent.
+        </p>
     </div>
-
-    <div class="window payment">
-        <div class="title-bar">
-            <div class="title-bar-text">Payment / Rates</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body" style="text-align: center;">
-
-            <h4><mark>I strictly work with an hourly rate.</mark></h4>
-
-            <div>
-                <button id="show-article1">Hourly</button>
-                <button id="show-article2">Deal Package</button>
-            </div>
-
-            <article id="article1" role="tabpanel">
-                <p>
-                    - My rate is <mark>10$/hr (PayPal ONLY)</mark>
-                </p>
-            </article>
-
-            <article id="article2" role="tabpanel" style="display: none;">
-                <p>
-                    - This package will let you have me for 12 hours a week
-                    at 90$ a week.<br>
-                    - Standard ToS applies.<br>
-                    - Must be agreed upon before work starts.
-                </p>
-            </article>
-
-            <p>
-                I do <mark>not</mark> work for free.<br>
-                - I do <mark>not</mark> accept any sort of percentage.<br>
-                - I can negotiate pricing to some extent.
-            </p>
-
-        </div>
-    </div>
-
-    <div class="window ready">
-        <div class="title-bar">
-            <div class="title-bar-text">Ready?</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <article role="tabpanel">
-                <h6 style="font-size: 14px;">
-                    Contact me on Discord @Toni1zah
-                </h6>
-            </article>
-        </div>
-    </div>
-
-    <div class="window skills">
-        <div class="title-bar">
-            <div class="title-bar-text">Skills</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <h3>I specialize in lots of areas, such as:</h3>
-
-            <h4>
-                - Advanced AI Systems<br>
-                - Simulators<br>
-                - Combat Systems<br>
-                - Vehicles<br>
-                - Projectile / sports games<br>
-                - UI based work<br>
-                - FPS frameworks<br>
-                <br>
-                & lots more.
-            </h4>
-        </div>
-    </div>
-
-    <div class="window github">
-        <div class="title-bar">
-            <div class="title-bar-text">Github</div>
-            <div class="title-bar-controls">
-                <button aria-label="Minimize"></button>
-                <button aria-label="Maximize"></button>
-                <button aria-label="Close"></button>
-            </div>
-        </div>
-
-        <div class="window-body">
-            <p style="font-size: large;">
-                You can see my GitHub
-                <a href="https://github.com/Toni1zah?tab=repositories">here</a>
-            </p>
-        </div>
-    </div>
-
 </div>
 
-<script>
-    const hourlyButton = document.getElementById("show-article1");
-    const packageButton = document.getElementById("show-article2");
+        <div class="window" style="width:200px; height:150px; position: absolute; top:50vh; left:10vw;">
+            <div class="title-bar">
+                <div class="title-bar-text">Ready?</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <article role="tabpanel">
+                    <h6 style="font-size: 14px;">
+                        contact me on discord @Toni1zah
+                    </h6>
+                </article>
+            </div>
+        </div>
 
-    const hourlyArticle = document.getElementById("article1");
-    const packageArticle = document.getElementById("article2");
+        <div class="window" style="width:250px; height:500px; position: absolute; top:60vh; left:75vw;">
+            <div class="title-bar">
+                <div class="title-bar-text">Skills</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                <h3> I specialize in lots of areas, such as: </h3>
 
-    hourlyButton.addEventListener("click", () => {
-        hourlyArticle.style.display = "flex";
-        packageArticle.style.display = "none";
-    });
+                <h4>  
+                    - Advanced AI Systems <br>
+                    - Simulators <br>
+                    - Combat Systems <br>
+                    - Vehicles <br>
+                    - Projectile / sports games <br>
+                    - UI based work <br>
+                    - FPS frameworks <br>
 
-    packageButton.addEventListener("click", () => {
-        hourlyArticle.style.display = "none";
-        packageArticle.style.display = "flex";
-    });
-</script>
+                     & lots more.
+                </h4>
+            </div>
+        </div>
 
+        <div class="window" style="width:300px; height:80px; position: absolute; top:2vh; left:45vw;">
+            <div class="title-bar">
+                <div class="title-bar-text">Github</div>
+                <div class="title-bar-controls">
+                    <button aria-label="Minimize"></button>
+                    <button aria-label="Maximize"></button>
+                    <button aria-label="Close"></button>
+                </div>
+            </div>
+            <div class="window-body">
+                 <p style="font-size: large;">you can see my github <a href="https://github.com/Toni1zah?tab=repositories">here</a></p>
+            </div>
+        </div>
+
+    </div>
 </body>
 </html>
+
+<script>
+document.getElementById("show-article1").addEventListener("click", function() {
+    document.getElementById("article1").style.display = "block";
+    document.getElementById("article2").style.display = "none";
+});
+document.getElementById("show-article2").addEventListener("click", function() {
+    document.getElementById("article1").style.display = "none";
+    document.getElementById("article2").style.display = "block";
+});
+</script>
