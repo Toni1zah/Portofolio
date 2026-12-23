@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://unpkg.com/xp.css@0.2.3/dist/98.css" />
     <style>
         body {
-            background-color: BlanchedAlmond;
             padding: 0;
             margin: 0;
             background-image: url("https://i.pinimg.com/1200x/c7/87/3f/c7873f08775f9bec67b9e218f41eca2e.jpg");
@@ -16,22 +15,20 @@
             background-position: center;
         }
         .main-container {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
-            height: 150%;
-            overflow: auto;
-            background: none;
-            padding: 20px;
+            min-height: 150vh;
+            box-sizing: border-box;
+            overflow: visible;
         }
         article {
-            width: 100%;
-            height: 60px;
+            width: fit-content;
+            height: auto;
+            max-width:100%;
             background-color: lightgray;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: flex-start;
             box-sizing: border-box;
         }
         article h5, article h6 {
@@ -45,10 +42,8 @@
 </head>
 <body>
 
-    <img src="https://i.pinimg.com/1200x/c7/87/3f/c7873f08775f9bec67b9e218f41eca2e.jpg" style="width: 100vw; height: 150vh;">
-
     <div class="main-container">
-        <div class="window" style="width: 300px; height: 500px; position: absolute; top: 1vh; left: 20px;">
+        <div class="window" style="width: 300px; height: auto; position: absolute; top: 1vh; left: 20px;">
             <div class="title-bar">
                 <div class="title-bar-text">Tony's Portfolio</div>
                 <div class="title-bar-controls">
@@ -59,7 +54,7 @@
             </div>
             <div class="window-body">
                 <h3>Hello! This is my portfolio.</h3>
-                <h4 class="fit_font"> My name's Tony. I'm a luau, HTML, JS, CSS fullstack programmer. <br> I've been working with luau for 7 years, but 3 years professionally. My experience in HTML, JS, CSS is around 8 months and mostly surface level (capable of making basic sites etc). </h4>
+                <h4 class="fit_font"> My name's Tony. I'm a luau, HTML, JS, CSS fullstack programmer. <br> I've been working with luau for 8 years, but 4 years professionally. My experience in HTML, JS, CSS is around 1 year but mostly surface level (capable of making basic sites etc). </h4>
             </div>
         </div>
 
@@ -82,7 +77,7 @@
 
         </div>
 
-        <div class="window" style="width:400px; height:850px; position: absolute; top:12vh; left:25vw;">
+        <div class="window" style="width:400px; height:auto; position: absolute; top:12vh; left:25vw;">
             <div class="title-bar">
                 <div class="title-bar-text">ToS / Terms of Service</div>
                 <div class="title-bar-controls">
@@ -123,7 +118,7 @@
             </div>
         </div>
 
-<div class="window" style="width:250px; height:375px; position: absolute; top:40vh; left:55vw;">
+<div class="window" style="width:250px; height:auto; position: absolute; top:40vh; left:55vw;">
     <div class="title-bar">
         <div class="title-bar-text">Payment</div>
         <div class="title-bar-controls">
@@ -133,7 +128,7 @@
         </div>
     </div>
     <div class="window-body" style="text-align:center;">
-        <h4><mark>I strictly work accept payment via PayPal.</mark></h4>
+        <h4><mark>I strictly accept payment via PayPal.</mark></h4>
 
         <h5>prices will be negotiated <br> and agreed on before any work starts.<br> any prices given are final <br> and NOT subject to change.</h5>
         
@@ -144,7 +139,7 @@
     </div>
 </div>
 
-        <div class="window" style="width:200px; height:150px; position: absolute; top:50vh; left:10vw;">
+        <div class="window" style="width:200px; height:auto; position: absolute; top:80vh; left:10vw;">
             <div class="title-bar">
                 <div class="title-bar-text">Ready?</div>
                 <div class="title-bar-controls">
@@ -162,7 +157,7 @@
             </div>
         </div>
 
-        <div class="window" style="width:250px; height:500px; position: absolute; top:60vh; left:75vw;">
+        <div class="window" style="width:250px; height:auto; position: absolute; top:60vh; left:75vw;">
             <div class="title-bar">
                 <div class="title-bar-text">Skills</div>
                 <div class="title-bar-controls">
@@ -188,7 +183,7 @@
             </div>
         </div>
 
-        <div class="window" style="width:300px; height:80px; position: absolute; top:2vh; left:45vw;">
+       <div class="window" style="width:300px; height:auto; position: absolute; top:2vh; left:45vw;">
             <div class="title-bar">
                 <div class="title-bar-text">Github</div>
                 <div class="title-bar-controls">
@@ -205,14 +200,3 @@
     </div>
 </body>
 </html>
-
-<script>
-document.getElementById("show-article1").addEventListener("click", function() {
-    document.getElementById("article1").style.display = "block";
-    document.getElementById("article2").style.display = "none";
-});
-document.getElementById("show-article2").addEventListener("click", function() {
-    document.getElementById("article1").style.display = "none";
-    document.getElementById("article2").style.display = "block";
-});
-</script>
